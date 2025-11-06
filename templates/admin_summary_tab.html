@@ -1,0 +1,61 @@
+{% extends "admin.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3 class="text-center mb-4">Summary Dashboard</h3>
+
+  <div class="row">
+    <!-- Revenue Chart -->
+    <div class="col-md-6">
+      <h5 class="text-center">Revenue from Each Parking Lot</h5>
+      <canvas id="revenueoflot"></canvas>
+    </div>
+
+    <!-- Spot Status Chart -->
+    <div class="col-md-6">
+      <h5 class="text-center">Parking Spot Status</h5>
+      <canvas id="spotstatus"></canvas>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Revenue chart for summary of revenue generated per lot
+  const revenueofthelots = document.getElementById('revenueoflot').getContext('2d');
+  new Chart(revenueofthelots, {
+      type: 'bar',
+      data: {
+          labels: {{ revenue_data | map(attribute='prime_location') | list | tojson }},
+          datasets: [{
+              label: 'Revenue',
+              data: {{ revenue_data | map(attribute='revenue') | list | tojson }},
+              backgroundColor: 'blue'
+          }]
+      },
+      options: {
+          responsive: true,
+          scales: {
+              y: { beginAtZero: true }
+          }
+      }
+  });
+
+  // Spot available status chart , show us total available and occupied
+  const statusspot = document.getElementById('spotstatus').getContext('2d');
+  new Chart(statusspot, {
+      type: 'pie',
+      data: {
+          labels: ['Available', 'Occupied'],
+          datasets: [{
+              data: [{{ available }}, {{ occupied }}],
+              backgroundColor: ['green', 'red']
+          }]
+      },
+      options: {
+          responsive: true
+      }
+  });
+</script>
+
+{% endblock %}

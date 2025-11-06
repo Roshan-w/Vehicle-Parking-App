@@ -1,0 +1,38 @@
+{% extends "admin.html" %}
+
+{% block content %}
+<div class="mx-auto p-2" style="width: 300px;">
+    <h2>Registered Users</h2>
+</div>
+
+
+
+<div class="container">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Email-ID (Username)</th>
+            <th scope="col">Full Name</th>
+            <th scope="col">Address</th>
+            <th scope="col">Pincode</th>            
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.fullname }}</td>
+            <td>{{ user.user_address }}</td>
+            <td>{{ user.pincode }}</td>            
+                          
+            
+        </tr>
+        {% endfor %}  
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

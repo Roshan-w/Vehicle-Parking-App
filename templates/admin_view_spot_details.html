@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View User detail of occupied spot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+    .book-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="book-container">
+    <h3 class="text-center mb-4 text-dark">Occupied Parking Spot Details</h3>
+    <form method="GET" class="row g-3">
+
+      <div class="col-12">
+        <label for="spot_id" class="form-label"> ID:</label>
+        <input type="text" class="form-control" id="spot_id" name="spot_id" value="{{ spot.spot_id  }}" required readonly>
+      </div>
+
+      <div class="col-12">
+        <label for="lot_id" class="form-label">Customer ID:</label>
+        <input type="text" class="form-control" id="user_id" name="user_id" value="{{ spot.user_id or '' }}" required readonly>
+      </div>
+
+      <div class="col-12">
+        <label for="user_id" class="form-label">User's Fullname :</label>
+        <input type="text" class="form-control" id="user_name" name="user_name" value="{{ user.username}}" required readonly>
+      </div>
+
+      <div class="col-12">
+        <label for="vehicle_number" class="form-label">Date/Time of Parking:</label>
+        <input type="text" class="form-control" id="time" name="time" value="{{ spot.parking_time.strftime('%d-%m-%Y   %H:%M') }}" required readonly>
+      </div>
+
+      <div class="col-12">
+        <label for="vehicle_number" class="form-label">Est. Cost of Parking:</label>
+        <input type="text" class="form-control" id="cost" name="cost" value="{{ cost }}" required readonly>
+      </div>
+
+      <div class="col-12 text-center">
+        
+        <a href="{{ url_for('view_spots',lot_id=lot.lot_id) }}" class="btn btn-secondary">Close</a>
+      </div>
+      
+    </form>
+  </div>
+
+</body>
+</html>

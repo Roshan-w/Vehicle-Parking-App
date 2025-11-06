@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Spots in {{ lot.prime_location }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-4">
+    <div class="mx-auto text-center mb-4">
+      <h2>Parking Spots in {{ lot.prime_location }}</h2>
+      <p class="text-muted">{{ lot.address }}, Pincode: {{ lot.pincode }}</p>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover table-bordered align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Spot ID</th>
+            <th scope="col">Status</th>
+            
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for spot in spots %}
+          <tr>
+            <td>{{ spot.id }}</td>
+            <td>
+              {% if spot.status == 'A' %}
+                <span class="badge bg-success">Available</span>
+              {% else %}
+                <span class="badge bg-danger">Occupied</span>
+              {% endif %}
+            </td>
+            
+            <td>
+              {% if spot.status == 'A' %}
+                <a href="{{ url_for('delete_spot', spot_id=spot.id) }}" class="btn btn-danger btn-sm">Delete</a>
+              {% else %}
+                <a href="{{url_for('view_spot_details',spot_id=spot.id)}}" class="btn btn-warning btn-sm" disabled>View Details</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="{{ url_for('admin_home_navigate') }}" class="btn btn-secondary">← Back to Lots</a>
+    </div>
+  </div>
+</body>
+</html>

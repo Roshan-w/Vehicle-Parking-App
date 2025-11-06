@@ -1,0 +1,138 @@
+{% extends "admin.html" %}
+{% block content %}
+
+<div class="container mt-4">
+  <h3 class="text-center mb-4">Admin Search</h3>
+
+  <form class="row g-2 justify-content-center" method="get" action="{{ url_for('admin_search') }}">
+    <div class="col-auto">
+      <select class="form-select" name="search_for" required>
+        <option value="" disabled {% if not search_for %}selected{% endif %}>Search for</option>
+        <option value="user" {% if search_for == 'user' %}selected{% endif %}>User</option>
+        <option value="lot" {% if search_for == 'lot' %}selected{% endif %}>Parking Lot</option>
+        <option value="spot" {% if search_for == 'spot' %}selected{% endif %}>Parking Spot</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <select class="form-select" name="search_by" required>
+        <option value="" disabled {% if not search_by %}selected{% endif %}>Select search by</option>
+        <optgroup label="User search fields">
+        <option value="user_id" {% if search_by == 'user_id' %}selected{% endif %}>User ID</option>
+        <option value="username" {% if search_by == 'username' %}selected{% endif %}>Username</option>
+        <option value="fullname" {% if search_by == 'fullname' %}selected{% endif %}>Full Name</option>
+        <option value="pincode" {% if search_by == 'pincode' and search_for == 'user' %}selected{% endif %}>Pincode</option>
+        </optgroup>
+        <optgroup label="Parking lot search fields">
+        <option value="lot_id" {% if search_by == 'lot_id' %}selected{% endif %}>Lot ID</option>
+        <option value="prime_location" {% if search_by == 'prime_location' %}selected{% endif %}>Prime Location</option>
+        <option value="pincode" {% if search_by == 'pincode' and search_for == 'lot' %}selected{% endif %}>Pincode</option>
+        </optgroup>
+        <optgroup label="Parking Spot search fields">
+        <option value="spot_id" {% if search_by == 'spot_id' %}selected{% endif %}>Spot ID</option>
+        </optgroup>
+
+      </select>
+    </div>
+    <div class="col-auto">
+      <input type="text" class="form-control" name="search_term" placeholder="Enter search term" value="{{ search_term or '' }}" required>
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  {% if user_results %}
+    <div class="mt-4">
+      <h5>User Results:</h5>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>User ID</th>
+              <th>Username</th>
+              <th>Full Name</th>
+              <th>Pincode</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in user_results %}
+            <tr>
+              <td>{{ user.id }}</td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.fullname }}</td>
+              <td>{{ user.pincode }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% elif lot_results %}
+    <div class="mt-4">
+      <h5>Parking Lot Results:</h5>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Lot ID</th>
+              <th>Prime Location</th>
+              <th>Address</th>
+              <th>Pincode</th>
+              <th>Price</th>
+              <th>Total Spots</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for lot in lot_results %}
+            <tr>
+              <td>{{ lot.id }}</td>
+              <td>{{ lot.prime_location }}</td>
+              <td>{{ lot.address }}</td>
+              <td>{{ lot.pincode }}</td>
+              <td>{{ lot.price }}</td>
+              <td>{{ lot.max_spots }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  {% elif spot_result %}
+    <div class="mt-4">
+      <h5>Parking Spot Results:</h5>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered text-center align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Spot ID</th>
+              <th>Lot ID</th>
+              <th>Prime Location </th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for spot in spot_result %}
+            <tr>
+              <td>{{ spot.id }}</td>
+              <td>{{ spot.lot_id }}</td>
+              <td>{{spot.lot.prime_location}}</td>
+              {% if spot.status == 'A' %}
+                  <td>Available</td>  
+              {% else %}        
+                 <td>Occupied</td> 
+              {% endif %}
+              
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>  
+
+  {% elif search_for and search_by and search_term %}
+    <p class="text-center text-muted mt-4">No results found.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

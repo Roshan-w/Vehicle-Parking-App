@@ -1,0 +1,62 @@
+{% extends "admin.html" %}
+
+{% block content %}
+
+
+<div class="mx-auto p-2" style="width: 200px;">
+    <h2>Parking Lots</h2>
+</div>
+
+<div class="d-flex justify-content-center mb-3">
+    <a href="{{ url_for('add_lot') }}" class="btn btn-primary">+ Add Parking Lot</a>
+</div>
+
+<div class="container">
+  <div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered align-middle text-center">
+      <thead class="table-dark">
+        <tr>
+            <th scope="col">Sr.No</th>
+            <th scope="col">Lot Name</th>
+            <th scope="col">Address</th>
+            <th scope="col">Pincode</th>
+            <th scope="col">Price</th>
+            <th scope="col">Total No. of Spots</th>
+            <th scope="col">Customize</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% with messages = get_flashed_messages()%}
+          {% if messages%}
+            {% for message in messages%}
+              <p style="color:red; padding: 10px; margin:10px 0; border-radius:4px; animation: fadeOut 1s forwards;">{{message}}</p>
+            {%endfor%}
+          {%endif%}
+        {%endwith%}
+        {% for lot in lots %}
+        <tr>
+            <td>{{ lot.id }}</td>
+            <td>{{ lot.prime_location }}</td>
+            <td>{{ lot.address }}</td>
+            <td>{{ lot.pincode }}</td>
+            <td>{{ lot.price }}</td>
+            <td>{{ lot.max_spots }}</td>
+            <td>
+              <div class="btn-group" role="group" aria-label="Lot actions">
+                <a href="{{ url_for('view_spots',lot_id=lot.id) }}" class="btn btn-success btn-sm">View Spots</a>
+                <a href="{{ url_for('edit_lot',lot_id=lot.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{{ url_for('delete_lot',lot_id=lot.id) }}" class="btn btn-danger btn-sm">Delete</a>
+              </div>
+            </td>
+        </tr>
+        {% endfor %}  
+        {% if error%}
+           <script>
+               alert("{{error}}");
+           </script>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

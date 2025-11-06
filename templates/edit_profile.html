@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    
+    <style>
+    body {
+      background: #f8f9fa;
+    }
+    .signup-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 12px;
+      /* box-shadow: 0 0 20px rgba(0,0,0,0.1); */
+    }
+    
+  </style>
+
+
+</head>
+<body>
+    <div class="signup-container">
+  <h2 style="text-align: center; margin-bottom: 25px; color: #343a40;">Edit Profile</h2>
+   <form method="POST" class="row g-3">
+    <div class="col-12">
+      <label for="username" class="form-label">Email-ID (Username):</label>
+      <input type="text" class="form-control" id="username" name="username" value="{{user.username}}" required readonly>
+    </div>
+    
+    <div class="col-12">
+      <label for="password" class="form-label">Password(If wants to change):</label>
+      <input type="password" class="form-control" id="password" name="password" >
+    </div>
+    
+    <div class="col-12">
+      <label for="fullname" class="form-label">Full Name:</label>
+      <input type="text" class="form-control" id="fullname" name="fullname" value="{{user.fullname}}">
+    </div>
+
+    <div class="col-12">
+      <label for="user_address" class="form-label">Full Address:</label>
+      <input type="text" class="form-control" id="user_address" name="user_address" value="{{user.user_address}}">
+    </div>
+   
+    <div class="col-12">
+      <label for="pincode" class="form-label">Pincode:</label>
+      <input type="number" class="form-control" id="pincode" name="pincode" value="{{user.pincode}}">
+    </div>
+
+    <div class="col-12 d-grid">
+      <button type="submit" class="btn btn-primary" >Update</button>
+    </div>
+    
+    
+   </form>
+    </div>
+{% if error %}
+<script>
+    alert("{{ error }}");
+</script>
+{% endif %}
+
+   
+</body>
+</html>
